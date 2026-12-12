@@ -182,7 +182,7 @@ const AboutPage = () => {
         {/* Powrót */}
         <div className="flex justify-center mt-16">
           <Link
-            to="/"
+            to="/Projekt_2/"
             className="px-10 py-5 border border-neutral-400/50 bg-blue-100 text-sm uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all duration-300"
           >
             ← Powrót na stronę główną

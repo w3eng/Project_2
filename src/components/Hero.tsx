@@ -70,7 +70,7 @@ const Hero = () => {
         {/* Przycisk */}
         <div className="hero-button mt-12">
           <Link
-            to="/about2"
+            to="/Projekt_2/about2"
             className="inline-block border border-neutral-400/50 px-8 py-4 text-sm uppercase tracking-widest hover:bg-neutral-200 hover:text-neutral-900 transition-all duration-300"
           >
             Rozpocznij współpracę

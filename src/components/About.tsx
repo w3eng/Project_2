@@ -65,7 +65,7 @@ const About = () => {
           </p>
 
           <Link
-            to="/gallery"
+            to="/Projekt_2/gallery"
             className="inline-block mt-10 px-8 py-4 border border-neutral-400/50 text-sm uppercase tracking-widest text-neutral-800 hover:bg-neutral-800 hover:text-white transition-all duration-300"
           >
             Zobacz galerię →
