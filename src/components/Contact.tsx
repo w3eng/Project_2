@@ -38,10 +38,9 @@ const Contact = () => {
 
   return (
     <section
-    
       ref={ref}
       id="contact-form"
-      className="scroll-mt-8 py-32 px-6 max-w-5xl mx-auto scroll-mt-8"
+      className="py-32 px-6 max-w-5xl mx-auto scroll-mt-8"
     >
       <div className="contact-frame relative bg-blue-100 border border-neutral-400/30 px-8 py-16 md:px-16 md:py-20">
 
@@ -67,11 +66,12 @@ const Contact = () => {
               a ja skontaktuję się z Tobą.
             </p>
           </div>
-          <section id="contact-form3">
+
           <form
+            id="contact-form3"
             action="https://formsubmit.co/pawlok250@wp.pl"
             method="POST"
-            className="max-w-2xl mx-auto space-y-6"
+            className="max-w-2xl mx-auto space-y-6 scroll-mt-8"
           >
             <input
               type="hidden"
@@ -151,7 +151,6 @@ const Contact = () => {
             </div>
 
           </form>
-          </section>
         </div>
       </div>
     </section>

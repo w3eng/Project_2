@@ -1,5 +1,6 @@
 
 import { useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -61,12 +62,12 @@ const AboutPage = () => {
             wygląd idzie w parze z funkcjonalnością.
           </p>
 
-          <a
-            href="/#contact-form3"
+          <Link
+            to="/#contact-form3"
             className="inline-block mt-10 px-8 py-4 border border-neutral-400/50 text-sm uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all duration-300"
           >
             Porozmawiajmy →
-          </a>
+          </Link>
         </section>
 
         {/* Sekcje informacyjne */}
@@ -168,24 +169,24 @@ const AboutPage = () => {
               na estetyczną i funkcjonalną stronę internetową.
             </p>
 
-            <a
-              href="/#contact-form3"
+            <Link
+              to="/#contact-form3"
               className="inline-block mt-8 px-8 py-4 border border-neutral-400/50 text-sm uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all duration-300"
             >
               Skontaktuj się →
-            </a>
+            </Link>
           </section>
 
         </div>
 
         {/* Powrót */}
         <div className="flex justify-center mt-16">
-          <a
-            href="/"
+          <Link
+            to="/"
             className="px-10 py-5 border border-neutral-400/50 bg-blue-100 text-sm uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all duration-300"
           >
             ← Powrót na stronę główną
-          </a>
+          </Link>
         </div>
 
       </div>

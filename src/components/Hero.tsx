@@ -1,5 +1,6 @@
 
 import { useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
 import gsap from "gsap"
 
 const Hero = () => {
@@ -40,7 +41,8 @@ const Hero = () => {
   }, [])
 
   return (
-    <section id="home"
+    <section
+      id="home"
       ref={ref}
       className="min-h-screen flex flex-col items-center justify-center text-center px-6"
     >
@@ -67,12 +69,12 @@ const Hero = () => {
 
         {/* Przycisk */}
         <div className="hero-button mt-12">
-          <a
-            href="/about2"
+          <Link
+            to="/about2"
             className="inline-block border border-neutral-400/50 px-8 py-4 text-sm uppercase tracking-widest hover:bg-neutral-200 hover:text-neutral-900 transition-all duration-300"
           >
             Rozpocznij współpracę
-          </a>
+          </Link>
         </div>
 
       </div>

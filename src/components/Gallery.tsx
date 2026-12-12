@@ -1,28 +1,34 @@
 
 import { useEffect, useRef, useState } from "react"
+import { Link } from "react-router-dom"
 import gsap from "gsap"
+
+import image1 from "./images/1.jpg"
+import image2 from "./images/2.jpg"
+import image3 from "./images/3.jpg"
+import image4 from "./images/4.jpg"
 
 const images = [
   {
-    src: "src/components/images/4.jpg",
+    src: image4,
     title: "Nowoczesna przestrzeń",
     category: "Styl jedyny w swoim rodzaju",
     size: "large",
   },
   {
-    src: "src/components/images/3.jpg",
+    src: image3,
     title: "Minimalizm",
     category: "Design",
     size: "small",
   },
   {
-    src: "src/components/images/2.jpg",
-    title: "Nieoczywista przestrzeń pracy ",
+    src: image2,
+    title: "Nieoczywista przestrzeń pracy",
     category: "Wyjątkowe ilustracje",
     size: "small",
   },
   {
-    src: "src/components/images/1.jpg",
+    src: image1,
     title: "Elegancja detalu",
     category: "Inspiracje",
     size: "large",
@@ -59,12 +65,16 @@ const Gallery = () => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (selectedImage === null) return
 
-      if (event.key === "Escape") setSelectedImage(null)
+      if (event.key === "Escape") {
+        setSelectedImage(null)
+      }
+
       if (event.key === "ArrowRight") {
         setSelectedImage((prev) =>
           prev === null ? null : (prev + 1) % images.length
         )
       }
+
       if (event.key === "ArrowLeft") {
         setSelectedImage((prev) =>
           prev === null ? null : (prev - 1 + images.length) % images.length
@@ -73,6 +83,7 @@ const Gallery = () => {
     }
 
     window.addEventListener("keydown", handleKeyDown)
+
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [selectedImage])
 
@@ -111,6 +122,7 @@ const Gallery = () => {
           {images.map((image, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => setSelectedImage(index)}
               className={`gallery-item group relative text-left overflow-hidden bg-gray-100 border border-neutral-400/30 ${
                 image.size === "large"
@@ -118,9 +130,11 @@ const Gallery = () => {
                   : "md:col-span-1"
               }`}
             >
-              <div className={`overflow-hidden ${
-                image.size === "large" ? "h-[420px]" : "h-[320px]"
-              }`}>
+              <div
+                className={`overflow-hidden ${
+                  image.size === "large" ? "h-[420px]" : "h-[320px]"
+                }`}
+              >
                 <img
                   src={image.src}
                   alt={image.title}
@@ -150,28 +164,27 @@ const Gallery = () => {
 
         </div>
 
-        
-<div className="mt-16 flex flex-col items-center gap-8">
+        {/* Powrót */}
+        <div className="mt-16 flex flex-col items-center gap-8">
 
-  <p className="text-center text-xs uppercase tracking-[0.25em] text-neutral-500">
-    Koniec kolekcji
-  </p>
+          <p className="text-center text-xs uppercase tracking-[0.25em] text-neutral-500">
+            Koniec kolekcji
+          </p>
 
-  <a
-    href="/"
-    className="relative inline-block border border-neutral-400/50 bg-gray-100 px-10 py-5 text-sm uppercase tracking-[0.2em] text-neutral-800 transition-all duration-300 hover:bg-neutral-800 hover:text-white"
-  >
-    <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-neutral-500" />
-    <span className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-neutral-500" />
-    <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-neutral-500" />
-    <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-neutral-500" />
+          <Link
+            to="/"
+            className="relative inline-block border border-neutral-400/50 bg-gray-100 px-10 py-5 text-sm uppercase tracking-[0.2em] text-neutral-800 transition-all duration-300 hover:bg-neutral-800 hover:text-white"
+          >
+            <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-neutral-500" />
+            <span className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-neutral-500" />
+            <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-neutral-500" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-neutral-500" />
 
-    ← Powrót na stronę główną
-  </a>
+            ← Powrót na stronę główną
+          </Link>
 
-</div>
+        </div>
 
-        
       </div>
 
       {/* Podgląd zdjęcia */}
@@ -181,6 +194,7 @@ const Gallery = () => {
           onClick={() => setSelectedImage(null)}
         >
           <button
+            type="button"
             onClick={() => setSelectedImage(null)}
             className="absolute top-6 right-8 text-white text-4xl"
             aria-label="Zamknij"
@@ -189,9 +203,12 @@ const Gallery = () => {
           </button>
 
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation()
-              setSelectedImage((selectedImage - 1 + images.length) % images.length)
+              setSelectedImage(
+                (selectedImage - 1 + images.length) % images.length
+              )
             }}
             className="absolute left-4 md:left-10 text-white text-4xl"
             aria-label="Poprzednie zdjęcie"
@@ -207,6 +224,7 @@ const Gallery = () => {
           />
 
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation()
               setSelectedImage((selectedImage + 1) % images.length)
