@@ -99,7 +99,7 @@ function ScrollToTopButton() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Projekt_2">
   <ScrollToAnchor />
   <ScrollToTopButton />
 
