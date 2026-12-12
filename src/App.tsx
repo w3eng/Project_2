@@ -8,7 +8,6 @@ import {
   Route,
   useLocation,
 } from "react-router-dom"
-import { useLocation } from "react-router-dom"
 import Navbar from "./components/navbar"
 import Hero from "./components/Hero"
 import About from "./components/About"
