@@ -1,6 +1,11 @@
 
 import { useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
 import gsap from "gsap"
+
+import image1 from "./images/1.jpg"
+import image2 from "./images/2.jpg"
+import image3 from "./images/3.jpg"
 
 const Works = () => {
   const ref = useRef<HTMLElement>(null)
@@ -9,20 +14,21 @@ const Works = () => {
     {
       number: "01",
       title: "Obraz olejny, akwarelowy, akrylowy",
-      image: "src/components/images/3.jpg",
+      image: image3,
       description: "Wyjątkowe dzieło dla Ciebie.",
     },
     {
       number: "02",
       title: "Nowoczesny design",
-      image: "src/components/images/1.jpg",
+      image: image1,
       description: "Ilustracje w nowoczesnym, przemyślanym stylu.",
     },
     {
       number: "03",
       title: "Kreatywne rozwiązania",
-      image: "src/components/images/2.jpg",
-      description: "Grafika komputerowa dopasowana do charakteru Twojej marki.",
+      image: image2,
+      description:
+        "Grafika komputerowa dopasowana do charakteru Twojej marki.",
     },
   ]
 
@@ -50,7 +56,8 @@ const Works = () => {
   }, [])
 
   return (
-    <section id="works"
+    <section
+      id="works"
       ref={ref}
       className="py-32 px-6 max-w-7xl mx-auto"
     >
@@ -59,9 +66,6 @@ const Works = () => {
           Portfolio
         </span>
 
-
-
-        
         <h2 className="text-3xl md:text-5xl font-bold">
           Projekt skrojony pod Ciebie
         </h2>
@@ -83,17 +87,16 @@ const Works = () => {
             <span className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-neutral-400/60" />
             <span className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-neutral-400/60" />
 
-
-          <a
-  href="/gallery"
-  className="block h-64 overflow-hidden mb-8 cursor-pointer"
->
-  <img
-    src={project.image}
-    alt={project.title}
-    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-  />
-</a>
+            <Link
+              to="/gallery"
+              className="block h-64 overflow-hidden mb-8 cursor-pointer"
+            >
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </Link>
 
             <span className="text-xs text-neutral-500 tracking-widest">
               {project.number}
