@@ -8,7 +8,7 @@ import {
   Route,
   useLocation,
 } from "react-router-dom"
-
+import { useLocation } from "react-router-dom"
 import Navbar from "./components/navbar"
 import Hero from "./components/Hero"
 import About from "./components/About"
@@ -19,6 +19,22 @@ import AboutPage from "./components/AboutPage"
 
 
 // Obsługa przewijania do kotwic po zmianie strony
+
+//
+const ScrollToTop = () => {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    })
+  }, [pathname])
+
+  return null
+}
+
 function ScrollToAnchor() {
   const { pathname, hash } = useLocation()
 
@@ -100,6 +116,7 @@ function ScrollToTopButton() {
 function App() {
   return (
     <BrowserRouter basename="/Projekt_2">
+        <ScrollToTop />
   <ScrollToAnchor />
   <ScrollToTopButton />
 
