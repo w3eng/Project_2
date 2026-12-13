@@ -2,7 +2,7 @@
 
 A responsive portfolio website for an artist, built with React, TypeScript and Vite. It presents a gallery of works, an about section and a contact form, and is deployed automatically to GitHub Pages.
 
-**[Live demo](https://w3eng.github.io/REPO-NAME/)**
+**[Live demo](https://w3eng.github.io/Project_2/)**
 
 ![Screenshot of the website](./docs/screenshot.png)
 
