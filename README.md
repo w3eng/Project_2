@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# Art Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive portfolio website for an artist, built with React, TypeScript and Vite. It presents a gallery of works, an about section and a contact form, and is deployed automatically to GitHub Pages.
 
-Currently, two official plugins are available:
+**[Live demo](https://w3eng.github.io/REPO-NAME/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Screenshot of the website](./docs/screenshot.png)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Responsive layout for desktop and mobile
+- Hero section, about section, works and gallery
+- Contact section
+- Smooth-scrolling navigation and a scroll-to-top button
+- Accessibility basics (ARIA labels, semantic buttons)
+- Automatic deployment with GitHub Actions
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- ESLint
+- GitHub Actions and GitHub Pages
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Requirements: Node.js 20 or newer and npm.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# clone the repository
+git clone https://github.com/w3eng/Project_2.git
+cd REPO-NAME
+
+# install dependencies
+npm install
+
+# start the development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Other scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build     # create a production build in dist/
+npm run preview   # preview the production build locally
+npm run lint      # run ESLint
 ```
+
+## Project structure
+
+```
+src/
+├── components/   # Hero, About, Works, Gallery, Contact, Navbar
+├── assets/       # images and static resources
+├── App.tsx       # main layout and page composition
+└── main.tsx      # application entry point
+```
+
+## Deployment
+
+Every push to the `main` branch triggers the workflow in `.github/workflows/deploy.yml`, which builds the project and publishes it to GitHub Pages.
+
+If you rename the repository, update the `base` option in `vite.config.ts` to match:
+
+```ts
+export default defineConfig({
+  base: '/REPO-NAME/',
+})
+```
+
+## What I learned
+
+- Building a multi-section React app with TypeScript
+- Managing side effects and cleanup with `useEffect`
+- Setting up a CI/CD pipeline with GitHub Actions
+- Deploying a Vite project to GitHub Pages
+
+## Author
+
+**Paweł Ziółkowski**
+IT technician and painter, based in Częstochowa, Poland
+
+- GitHub: [@w3eng](https://github.com/w3eng)
+- Instagram: [@w3ng_art](https://instagram.com/w3ng_art)
+
+## License
+
+This project is licensed under the MIT License. Artwork shown on the website remains the property of the author and may not be reused without permission.
