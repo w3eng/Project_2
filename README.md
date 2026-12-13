@@ -31,7 +31,7 @@ Requirements: Node.js 24 or newer and npm.
 ```bash
 # clone the repository
 git clone https://github.com/w3eng/Project_2.git
-cd my-app
+cd Project_2
 
 # install dependencies
 npm install
