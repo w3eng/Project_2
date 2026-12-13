@@ -26,7 +26,7 @@ A responsive portfolio website for an artist, built with React, TypeScript and V
 
 ## Getting started
 
-Requirements: Node.js 20 or newer and npm.
+Requirements: Node.js 24 or newer and npm.
 
 ```bash
 # clone the repository
