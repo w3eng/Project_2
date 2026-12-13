@@ -31,7 +31,7 @@ Requirements: Node.js 24 or newer and npm.
 ```bash
 # clone the repository
 git clone https://github.com/w3eng/Project_2.git
-cd REPO-NAME
+cd my-app
 
 # install dependencies
 npm install
@@ -68,7 +68,7 @@ If you rename the repository, update the `base` option in `vite.config.ts` to ma
 
 ```ts
 export default defineConfig({
-  base: '/REPO-NAME/',
+  base: '/Project_2/',
 })
 ```
 
